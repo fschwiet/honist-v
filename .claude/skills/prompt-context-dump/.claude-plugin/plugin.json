@@ -1,0 +1,5 @@
+{
+  "name": "prompt-context-dump",
+  "version": "0.1.0",
+  "description": "Dev aid: writes the prompt.context blocks (names and text) to output/prompt-context.json"
+}
