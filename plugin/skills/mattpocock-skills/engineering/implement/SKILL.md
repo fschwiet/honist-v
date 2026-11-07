@@ -12,7 +12,7 @@ The subagent should use /tdd where possible and check their work with stages of 
 
 Once all tickets have been committed as ready-for-review run the full verification pipeline and address any issues it raises.
 
-When the full verification pipeline passes use /code-review-of-changeset to review the work, indicating the starting commit and the tickets that were implemented.
+When the full verification pipeline passes use /code-review-of-changeset to review the work, indicating the starting commit and the tickets that were implemented. If code smells are raised consider fixing them.
 
 Repeat the full verification pipeline once issues indicated by /code-review-of-changeset are addressed.
 
