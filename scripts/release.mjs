@@ -34,7 +34,7 @@ function verifyBuild() {
   // a shell. Its arguments never contain spaces, so this is safe — unlike
   // git commands below, which must NOT use shell: true (see Global
   // Constraints: it breaks multi-word arguments like the commit message).
-  return runCommand('pnpm', ['check'], { shell: true });
+  return runCommand('pnpm', ['verify'], { shell: true });
 }
 
 function checkMainSynced() {

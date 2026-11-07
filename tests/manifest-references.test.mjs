@@ -14,7 +14,9 @@ import {
 } from '../scripts/manifest-references.mjs';
 
 const execFileAsync = promisify(execFile);
-const cliPath = fileURLToPath(new URL('../scripts/check-manifest-references.mjs', import.meta.url));
+const cliPath = fileURLToPath(
+  new URL('../scripts/verify-manifest-references.mjs', import.meta.url),
+);
 
 async function makeRepository() {
   const root = await mkdtemp(path.join(tmpdir(), 'honist-v-manifests-'));
