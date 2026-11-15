@@ -4,10 +4,10 @@ A Claude Code, Codex and Pi plugin/package,
 
 - imported from [Matt Pocock's Skills](https://www.github.com/mattpocock/skills):
   - the engineering and productivity skills
-- original hooks:
-  - a session start hook instruct Claude not to use the AskUserQuestion tool when it will clip its options
-  - a `PreToolUse` hook (Claude only) blocks PowerShell here-string syntax (`@'...'@`) in the Bash tool — see below
 - a `prompt.context` mod (Claude only) that strips your account email from the context, from [claude-code-no-email](https://github.com/AlexErrant/claude-code-no-email/)
+- hooks (disabled for now to evaluate if still needed):
+  - a session start hook instruct Claude not to use the AskUserQuestion tool when it will clip its options (reminder: close [Claude issue 72174](https://github.com/anthropics/claude-code/issues/72174) if the hook is observed to be unnecessary)
+  - a `PreToolUse` hook (Claude only) blocks PowerShell here-string syntax (`@'...'@`) in the Bash tool — see below
 
 ## Shared skills
 
