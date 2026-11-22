@@ -11,7 +11,7 @@ A Claude Code, Codex and Pi plugin/package,
 
 ## Shared skills
 
-The shared skills live in `skills/` and are loaded by both agents. Claude auto-discovers `skills/`; the `.codex-plugin` manifest lists both `skills/` and `skills-codex/` (Codex loads only the paths its manifest names). The per-host `skills-codex/` tree contains `sniff-coding-standards`.
+The shared skills live in `skills/` and are loaded by both agents. Claude auto-discovers `skills/`; the `.codex-plugin` manifest lists both `skills/` and `skills-codex/` (Codex loads only the paths its manifest names). The per-host `skills-codex/` tree contains `sniff-coding-standards`. The Claude-only `skills-claude/` tree (listed only in the `.claude-plugin` manifest) contains `code-review-of-changeset-via-codex`, which runs the changeset review through a single Codex session.
 
 ## Bash here-string guard
 

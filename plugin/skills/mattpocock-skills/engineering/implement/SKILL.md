@@ -12,11 +12,11 @@ The subagent should use /tdd where possible and check their work with stages of 
 
 Once all tickets have been committed as ready-for-review run the full verification pipeline and address any issues it raises.
 
-When the full verification pipeline passes use /code-review-of-changeset to review the work, indicating the starting commit and the tickets that were implemented. If code smells are raised consider fixing them.
+When the full verification pipeline passes use the review skill (if the current agent is Claude, `/code-review-of-changeset-via-codex`; otherwise `/code-review-of-changeset`) to review the work, indicating the starting commit and the tickets that were implemented. If code smells are raised consider fixing them.
 
-Repeat the full verification pipeline once issues indicated by /code-review-of-changeset are addressed.
+Repeat the full verification pipeline once issues indicated by the review are addressed.
 
-When the /code-review-of-changeset issues are addressed and the full verification pipeline passes update the ticket's `**Status:**` field to `resolved`.
+When the review's issues are addressed and the full verification pipeline passes update the ticket's `**Status:**` field to `resolved`.
 
 Then check every ticket in the feature's `issues/` directory (the directory containing the implemented tickets, or the one belonging to the spec if a spec was given). If all of them are `resolved` and a `spec.md` exists in the feature directory, update the spec's `Status:` field to `resolved` as well. If some tickets are not resolved, or there is no `spec.md`, make no spec changes.
 

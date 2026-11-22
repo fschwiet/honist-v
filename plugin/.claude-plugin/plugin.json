@@ -5,7 +5,8 @@
   "skills": [
     "./skills/mattpocock-skills/engineering/",
     "./skills/mattpocock-skills/productivity/",
-    "./skills/oh-my-openagent/"
+    "./skills/oh-my-openagent/",
+    "./skills-claude/"
   ],
   "hooks": "./claude-only-hooks/hooks.json"
 }
