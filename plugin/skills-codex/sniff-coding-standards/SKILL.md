@@ -16,7 +16,7 @@ Create a coding-standards report from the project's files.
 
 3. For each confirmed file, in the displayed order, spawn a separate, new native subagent. Do not reuse a subagent from a prior file and do not call `followup_task`; each file must start in a fresh child thread with no prior-file context.
 
-   - Use the task name `coding-standards-sniffer`, model `gpt-5.6-luna`, and medium reasoning effort.
+   - Use the task name `coding-standards-sniffer`, model `Luna`, and medium reasoning effort.
    - If the host supports a per-agent sandbox setting, set it to read-only. Otherwise, the subagent inherits the parent sandbox; its instructions must still prohibit modifications.
    - Give the subagent these exact instructions followed by the supplied file's project-root-relative path:
 
