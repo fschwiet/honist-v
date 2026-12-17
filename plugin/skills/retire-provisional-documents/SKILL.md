@@ -6,9 +6,8 @@ disable-model-invocation: true
 
 # Retire Provisional Documents
 
-Retire every file under these repository-relative directories:
+Retire every file under this repository-relative directory:
 
-- `docs/honist-v/`
 - `docs/matt-pocock/`
 
 ## Verify a clean environment
@@ -17,7 +16,7 @@ Refuse to continue if there are changes to tracked files in either the index or 
 
 ## Inventory the retirement set
 
-1. Enumerate every file currently beneath the two retirement directories, including untracked and hidden files. Sort the repository-relative paths and show the user the complete retirement set before reading or editing anything else: one path per line, with no summarized entries. This list is the retirement manifest.
+1. Enumerate every file currently beneath the retirement directory, including untracked and hidden files. Sort the repository-relative paths and show the user the complete retirement set before reading or editing anything else: one path per line, with no summarized entries. This list is the retirement manifest.
 2. If any files in the retirement manifest are untracked warn the user and ask for their confirmation before proceeding.
 3. If the manifest is empty, report that there is nothing to retire and stop without committing.
 
@@ -33,7 +32,7 @@ Completion criterion: the repository's complete domain vocabulary and current de
 
 ## Remove dependencies on the manifest
 
-Search every surviving repository file for references to the retirement directories or their files. Account for direct paths, relative links, directory-level links, and references identifiable only by a target filename. Inspect candidates rather than treating text-search matches as findings.
+Search every surviving repository file for references to the retirement directory or its files. Account for direct paths, relative links, directory-level links, and references identifiable only by a target filename. Inspect candidates rather than treating text-search matches as findings.
 
 Classify a reference by its purpose. A **maintenance reference** defines where or how provisional files are created, organized, found, read, or updated; the path is part of the surviving workflow rather than a dependency on the current contents. Preserve maintenance references when that workflow remains current, even when they name a retirement directory. For example, an issue-tracker guide may continue to define `docs/matt-pocock/` as its storage location. Treat a reference that expects information from a particular manifest file as a dependency to remove.
 
@@ -74,7 +73,7 @@ For every proposed ADR creation or update, inspect the code and surviving docume
 
 Build a proposed retirement set that names, for every manifest file, the exact information to migrate and its destination or states that nothing in the file merits preservation. Include the complete deletion manifest.
 
-Completion criterion: every file to be deleted has been reviewed, every preservation proposal has current evidence and one durable home, and the deletion manifest matches the target directories' current contents.
+Completion criterion: every file to be deleted has been reviewed, every preservation proposal has current evidence and one durable home, and the deletion manifest matches the target directory's current contents.
 
 ## Agree on the retirement
 
@@ -86,14 +85,14 @@ Completion criterion: the user has approved an exact change set and every file s
 
 ## Apply and commit the retirement
 
-Apply exactly the approved `CONTEXT.md` and ADR changes, then delete every file in the approved manifest. Do not delete similarly named directories or files outside it.
+Apply exactly the approved `CONTEXT.md` and ADR changes, then delete every file in the approved manifest. Do not delete similarly named directories or files outside the manifest.
 
 Verify that:
 
 - each changed or created ADR follows the domain-modeling format and agrees with current code and surviving documentation;
 - each changed `CONTEXT.md` follows the domain-modeling format and contains domain language rather than implementation detail;
 - no surviving reference depends on a retired manifest file, and every retained retirement-path reference is a current maintenance reference;
-- the two retirement directories contain no files; and
+- the retirement directory contains no files; and
 - the diff contains only approved durable-context changes and manifest deletions.
 
 Run relevant repository checks. Stage only the approved changes and deletions, then create one coherent retirement commit using the repository's commit conventions. If the approved set contains no durable-context changes, create the deletion-only commit. Report any deleted untracked files separately because they cannot appear in the commit.
