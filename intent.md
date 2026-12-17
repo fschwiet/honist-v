@@ -37,14 +37,14 @@ As part of the import, update this file: the import date, the upstream hash and 
 ## Imported: oh-my-openagent
 
 - **Repository:** <https://github.com/code-yeongyu/oh-my-openagent>
-- **Last imported:** 2026-08-22
-- **Commit:** `9faba4727d23dbedff441b3117f317de983f3d20`
-- **Import commit here:** `bd3fb00`
+- **Last imported:** 2026-12-17
+- **Commit:** `94b8fa985e92d7a5854e67b853adec26a2ead820`
+- **Import commit here:** `a57d326`
 - **Copied:** `packages/shared-skills/skills/coding-agent-sessions/` into `plugin/skills/oh-my-openagent/`
 
 ### Changes to reapply: oh-my-openagent
 
-- **`coding-agent-sessions` is user-invoked only** (`3316679`, `19eed7f`), with a much shorter description. Set this in both `SKILL.md` and `agents/openai.yaml`.
+- **`coding-agent-sessions` is user-invoked only** (`026e426`), with a much shorter description. Set this in both `SKILL.md` and `agents/openai.yaml`.
 
 ## Imported: claude-code-no-email
 
