@@ -1,6 +1,7 @@
 ---
 name: coding-agent-sessions
-description: "Finds, reads, and reconstructs coding-agent sessions across Codex, Claude, OpenCode, OMO/Senpi, agy (Antigravity), omo-harness threads from the fap-drivers skill (agy, Claude Agent SDK, Codex app-server, omp, omo children) and 20 other local agent logs, through a typed TypeScript SDK. Use when asked to find or search past sessions, transcripts, or subagent runs, or to recover what an earlier session did."
+description: "Find, read, list, search, inspect, fetch, export, or reconstruct coding-agent sessions across various agents."
+disable-model-invocation: true
 ---
 
 # Coding Agent Sessions
