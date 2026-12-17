@@ -12,7 +12,7 @@ Perform these steps in order. **If any check fails, stop immediately and report 
 
 ## 1. Verify the build
 
-Run `pnpm verify`. If it exits non-zero, abort and show the user the failing output. Do not proceed.
+Run `pnpm check`. If it exits non-zero, abort and show the user the failing output. Do not proceed.
 
 ## 2. Confirm the branch is main and synced with origin/main
 

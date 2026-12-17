@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Sync Skills OpenAI YAML
 
-Claude Code reads a skill's invocation policy from `SKILL.md` frontmatter (`disable-model-invocation`). Codex reads the same policy from a sibling `agents/openai.yaml`. The two drift independently — a skill can gain or flip `disable-model-invocation` in `SKILL.md` without anyone touching the Codex file, or a new skill can ship with no `agents/` folder at all. This skill closes that gap for every `SKILL.md` in the project, using [`ask-matt/agents/openai.yaml`](../../engineering/ask-matt/agents/openai.yaml) as the reference shape.
+Claude Code reads a skill's invocation policy from `SKILL.md` frontmatter (`disable-model-invocation`). Codex reads the same policy from a sibling `agents/openai.yaml`. The two drift independently — a skill can gain or flip `disable-model-invocation` in `SKILL.md` without anyone touching the Codex file, or a new skill can ship with no `agents/` folder at all. This skill closes that gap for every `SKILL.md` in the project, using [`ask-matt/agents/openai.yaml`](../mattpocock-skills/engineering/ask-matt/agents/openai.yaml) as the reference shape.
 
 ## Process
 
