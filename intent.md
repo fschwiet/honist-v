@@ -14,6 +14,10 @@ Make these commits in order, so the original code, the formatting and my changes
 
 As part of the import, update this file: the import date, the upstream hash and the commits made. It only needs to track commits since the most recent import.
 
+## Keeping this file up to date
+
+When changing an imported or own skill, update the matching entry here in a follow-up commit. Add the hash of the commit that made the change to the entry's commit list, keeping the earlier hashes. Do not replace them. The hashes let someone find every commit that shaped a behavior. Create a new entry if the change is not covered by an existing one.
+
 ## Imported: Matt Pocock's skills
 
 - **Repository:** <https://github.com/mattpocock/skills>
@@ -79,7 +83,7 @@ It started as Matt Pocock's `implement` (`plugin/skills/mattpocock-skills/engine
 - Each sub-agent uses `/tdd` where possible, runs the relevant checks, marks its ticket `ready-for-review` and commits (`05d1c91`).
 - Run the full verification pipeline, then review from the starting commit, then verify again (`05d1c91`).
 - Only then mark tickets `resolved`, and the spec too once all its tickets are (`05d1c91`, `8e4ac1f`).
-- Address all real and reasonable concerns from the review, including review smells, rather than passing on them (`cb403ed`).
+- Address all real and reasonable concerns from the review, including review smells, rather than passing on them (`cb403ed`, `7f79e35`).
 - Claude reviews with `code-review-of-changeset-via-codex`; other agents use `code-review-of-changeset` (`b9a4e39`).
 - Work without stopping to ask me questions; report them instead (`45e702f`).
 
