@@ -79,7 +79,7 @@ It started as Matt Pocock's `implement` (`plugin/skills/mattpocock-skills/engine
 - Each sub-agent uses `/tdd` where possible, runs the relevant checks, marks its ticket `ready-for-review` and commits (`05d1c91`).
 - Run the full verification pipeline, then review from the starting commit, then verify again (`05d1c91`).
 - Only then mark tickets `resolved`, and the spec too once all its tickets are (`05d1c91`, `8e4ac1f`).
-- Consider fixing code smells the review raises (`cb403ed`).
+- Address all real and reasonable concerns from the review, including review smells, rather than passing on them (`cb403ed`).
 - Claude reviews with `code-review-of-changeset-via-codex`; other agents use `code-review-of-changeset` (`b9a4e39`).
 - Work without stopping to ask me questions; report them instead (`45e702f`).
 
