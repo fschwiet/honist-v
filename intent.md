@@ -16,7 +16,7 @@ As part of the import, update this file: the import date, the upstream hash and 
 
 ## Keeping this file up to date
 
-When changing an imported or own skill, update the matching entry here in a follow-up commit. Add the hash of the commit that made the change to the entry's commit list, keeping the earlier hashes. Do not replace them. The hashes let someone find every commit that shaped a behavior. Create a new entry if the change is not covered by an existing one.
+When changing an imported or own skill, update the matching entry here in a follow-up commit. Add the hash of the commit that made the change to the entry's commit list, keeping the earlier hashes. Do not replace them. The hashes let someone find every commit that shaped a behavior. For imported material, keep only commits made since the most recent import, because an import overwrites the earlier ones; drop older hashes when re-importing. Hashes for my own skills are kept. Create a new entry if the change is not covered by an existing one.
 
 ## Imported: Matt Pocock's skills
 
