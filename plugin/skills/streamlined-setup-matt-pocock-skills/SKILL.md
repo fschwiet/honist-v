@@ -1,14 +1,14 @@
 ---
 name: streamlined-setup-matt-pocock-skills
-description: 'Configure this repo for the engineering skills using one fixed set of choices: local-markdown issue tracker, default triage labels, single-context domain docs. Overwrites any earlier setup. Run once per repo.'
+description: 'Configure this repo for the engineering skills using one fixed set of choices: local-markdown issue tracker, default triage labels, single-context domain docs. Overwrites any earlier setup and renames a legacy CONTEXT.md glossary to GLOSSARY.md. Run once per repo, and again when these skills change.'
 disable-model-invocation: true
 ---
 
 # Streamlined Setup Matt Pocock Skills
 
-Write the per-repo configuration the engineering skills assume. This skill produces the same artifacts as `/setup-matt-pocock-skills`, but every choice is fixed in advance: it inspects nothing about the repo, asks nothing, and overwrites whatever an earlier setup left behind. Two repos configured by this skill end up byte-identical.
+Write the per-repo configuration the engineering skills assume. This skill produces the same artifacts as `/setup-matt-pocock-skills`, but every choice is fixed in advance: it asks nothing and overwrites whatever an earlier setup left behind. Two repos configured by this skill end up with byte-identical config docs.
 
-**Ask no questions. Inspect nothing beyond the gate in step 1. Write only the files named below, using the exact text given. Do not commit.**
+**Ask no questions. Inspect only what the gate in step 1 and the glossary migration in step 2 need. Apart from that migration, write only the files named below, using the exact text given. Do not commit.**
 
 ## The fixed configuration
 
@@ -16,14 +16,14 @@ Write the per-repo configuration the engineering skills assume. This skill produ
 | ------------------ | ------------------------------------------------------------- |
 | Issue tracker      | Local markdown files under `docs/matt-pocock/`                |
 | Triage labels      | The five canonical roles, each used verbatim as its own label |
-| Domain docs        | Single-context: `CONTEXT.md` + `docs/adr/` at the repo root   |
+| Domain docs        | Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root   |
 | Agent instructions | `AGENTS.md`, with `CLAUDE.md` importing it                    |
 
 Never adapt these to the repo. A repo with a GitHub remote still gets the local-markdown tracker; a monorepo still gets single-context. Adapting is the behaviour this skill exists to remove.
 
 ## 1. Gate on a clean working tree
 
-The skill overwrites files without asking, so the user's ability to review `git diff` is the only safety net. Protect it.
+The skill overwrites files without asking, so the user's ability to review the diff is the only safety net. Protect it.
 
 Run `git rev-parse --is-inside-work-tree`. If it fails, stop:
 
@@ -35,7 +35,22 @@ Run `git status --porcelain`. If the output is non-empty, stop:
 
 Untracked files count as dirty. Do not offer to stash, and do not proceed on the user's say-so; they can stash and re-run.
 
-## 2. Write the config docs
+## 2. Migrate a legacy glossary
+
+The glossary used to live in `CONTEXT.md`, with `CONTEXT-MAP.md` listing several of them. The engineering skills now read only `GLOSSARY.md` and `GLOSSARY-MAP.md`, so a glossary left under its old name is invisible to them.
+
+1. Find every tracked `CONTEXT.md` and `CONTEXT-MAP.md`, at any depth, outside `docs/matt-pocock/`. If there are none, go to step 3.
+2. Read each one. Migrate it if it defines domain terms, or maps files that do. Leave anything else alone, such as an agent context file that `CLAUDE.md` imports or links to.
+3. If the new name already exists beside any file you would migrate, stop before changing anything:
+
+   > Both `<old path>` and `<new path>` exist. Merge them into `<new path>`, commit, then re-run this skill.
+
+4. `git mv` each file to its new name in the same directory.
+5. Update every reference to a migrated file across the tracked files: the map's links, ADRs, agent instructions, docs and code comments. Finished features under `docs/matt-pocock/` and changelogs are historical records, so they keep the old name.
+
+Completion criterion: every remaining mention of `CONTEXT.md` or `CONTEXT-MAP.md` in the tracked files is in a historical record, refers to a file you deliberately left alone, or is in a file step 3 or 4 overwrites.
+
+## 3. Write the config docs
 
 Copy these three templates to `docs/agents/`, creating the directory if needed. Copy them **verbatim** — no per-repo tailoring, no rewrapping. Overwrite the destination if it already exists.
 
@@ -47,9 +62,9 @@ Copy these three templates to `docs/agents/`, creating the directory if needed. 
 
 Write `triage-labels.md` unconditionally, whether or not the `triage` skill is installed.
 
-Leave every other file in `docs/agents/` alone. Do not create `docs/matt-pocock/`, `CONTEXT.md`, or `docs/adr/`; the skills that own those create them when they first have something to put there.
+Leave every other file in `docs/agents/` alone. Do not create `docs/matt-pocock/`, `GLOSSARY.md`, or `docs/adr/`; the skills that own those create them when they first have something to put there.
 
-## 3. Point AGENTS.md and CLAUDE.md at the config
+## 4. Point AGENTS.md and CLAUDE.md at the config
 
 This is the exact block. Write it character for character.
 
@@ -66,7 +81,7 @@ The five canonical triage roles, used verbatim as `Status:` values. See `docs/ag
 
 ### Domain docs
 
-Single-context: `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 ```
 
 **In `AGENTS.md`:** if an `## Agent skills` section already exists, replace it in place — same position in the file, surrounding sections untouched. Otherwise append the block at the end. If `AGENTS.md` doesn't exist, create it containing the block alone, with no `#` heading above it.
@@ -78,10 +93,10 @@ Single-context: `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/agents/
 - Otherwise, if it does not already import `AGENTS.md`, add `@AGENTS.md` as the first line, followed by a blank line.
 - If `CLAUDE.md` does not exist, create it containing exactly `@AGENTS.md`.
 
-## 4. Report
+## 5. Report
 
 List the files written, then stop:
 
-> Wrote `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, `docs/agents/triage-labels.md`, `AGENTS.md`, `CLAUDE.md`. Review with `git diff` and commit when you're happy.
+> Wrote `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, `docs/agents/triage-labels.md`, `AGENTS.md`, `CLAUDE.md`. Renamed `CONTEXT.md` to `GLOSSARY.md` and updated its references in `<files>`. Review with `git status` and `git diff HEAD`, and commit when you're happy.
 
-Name only the files you actually touched. Don't commit, and don't summarise the configuration back — the diff shows it.
+Name only the files you actually touched, and drop the rename sentence if step 2 migrated nothing. Don't commit, and don't summarise the configuration back — the diff shows it.
