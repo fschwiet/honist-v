@@ -16,7 +16,7 @@ Write the per-repo configuration the engineering skills assume. This skill produ
 | ------------------ | ------------------------------------------------------------- |
 | Issue tracker      | Local markdown files under `docs/matt-pocock/`                |
 | Triage labels      | The five canonical roles, each used verbatim as its own label |
-| Domain docs        | Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root   |
+| Domain docs        | Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root  |
 | Agent instructions | `AGENTS.md`, with `CLAUDE.md` importing it                    |
 
 Never adapt these to the repo. A repo with a GitHub remote still gets the local-markdown tracker; a monorepo still gets single-context. Adapting is the behaviour this skill exists to remove.
