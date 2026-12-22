@@ -10,6 +10,12 @@ Issues and specs for this repo live as markdown files in `docs/matt-pocock/`.
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
+## Finished features are historical records
+
+A feature is finished once it is built and all its tickets are resolved. From then on, don't rely on its files, reference them from code or docs, or update them. Rely on the code, `GLOSSARY.md` and `docs/adr/` instead.
+
+A wayfinder map whose tickets are all resolved is still live: it is finished once the work it led to is built.
+
 ## When a skill says "publish to the issue tracker"
 
 Create a new file under `docs/matt-pocock/<feature-slug>/` (creating the directory if needed). Commit the file. If creating multiple tickets commit them together. If the ticket is based of a spec file make sure that spec is committed as well.
