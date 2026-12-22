@@ -34,7 +34,6 @@ When changing an imported or own skill, update the matching entry here in a foll
 - **Keep tickets in `docs/matt-pocock/`, not `.scratch/`** (`8c0aa5e`). Applies to `to-tickets` and `ask-matt`.
 - **`wayfinder` commits its work** (`5064938`). Research agents commit their findings on the current branch, not a pushed `research/` branch. Charting and each resolved ticket end with a commit. Drop the warning about other sessions editing the tracker.
 - **`grill-with-docs` stops after grilling** (`53179fd`). It must not write a spec or other plan until I ask, for example with `/to-spec`.
-- **Catalog metadata** (`aef0137`). Adjust the `grill-with-docs` display name and description, and list `sync-skills-openai-yaml` in the productivity README, linked as `../../sync-skills-openai-yaml/SKILL.md`.
 - **`implement`** is kept as my own version. See [My own skills](#my-own-skills).
 
 ### Upstream behavior I accept: Matt Pocock's skills
@@ -44,6 +43,7 @@ Do not reapply my earlier changes to these.
 - **`to-tickets` quizzes me** about the breakdown before publishing. I used to remove this because it was noisy; since the 2026-12-22 import I am trying it again.
 - **`pr` and `retro`** are kept as upstream has them.
 - **`resolving-merge-conflicts`** was removed upstream, and I let it go.
+- **Catalog metadata** is upstream's. I no longer adjust the `grill-with-docs` display name and description, or list `sync-skills-openai-yaml` in the productivity README.
 
 ## Imported: oh-my-openagent
 
