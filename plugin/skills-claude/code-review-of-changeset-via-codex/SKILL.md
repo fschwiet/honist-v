@@ -9,7 +9,7 @@ Run the `code-review-of-changeset` review through Codex. Do not invoke `code-rev
 
 ### 1. Pin the fixed point and find the spec
 
-Read [the upstream skill](../../skills/mattpocock-skills/engineering/code-review-of-changeset/SKILL.md) and follow **only its steps 1 and 2** (including asking the user whenever it says to ask). The result is a validated fixed point, the diff command, the commit list, and either the spec (path or fetched contents) or "no spec available".
+Read [the upstream skill](../../skills/mattpocock-skills/engineering/code-review-of-changeset/SKILL.md) and follow **only its steps 1 and 2** (including asking the user whenever it says to ask). The result is a validated fixed point, both diff commands (the diff and the untracked files), the commit list, and either the spec (path or fetched contents) or "no spec available".
 
 ### 2. Launch one Codex session
 
@@ -29,7 +29,7 @@ Invoke the `code-review-of-changeset` skill. If that skill is not available, or 
 Steps 1 and 2 of the skill are already done. Skip them and start at step 3, using these results:
 
 - Fixed point: <fixed point>
-- Diff command: <diff command>
+- Diff commands: <diff command>; <untracked files command>
 - Commits: <commit list>
 - Spec: <spec path or contents, or "no spec available: skip the Spec sub-agent and say so in the report">
 
