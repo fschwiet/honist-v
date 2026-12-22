@@ -21,22 +21,29 @@ When changing an imported or own skill, update the matching entry here in a foll
 ## Imported: Matt Pocock's skills
 
 - **Repository:** <https://github.com/mattpocock/skills>
-- **Last imported:** 2026-09-19
-- **Commit:** `c55ee46073ed923f86ce59a5eb3b6d895095d1b7`
-- **Import commit here:** `b3e0f53`
+- **Last imported:** 2026-12-22
+- **Commit:** `6634aff3416b6cd9cc6ac825ab68349096ff35eb`
+- **Import commit here:** `2daaec9`
 - **Copied:** `skills/engineering/` and `skills/productivity/` into `plugin/skills/mattpocock-skills/`
 
 ### Changes to reapply: Matt Pocock's skills
 
-- **Rename `code-review` to `code-review-of-changeset`** (`563d2ea`, `04261a2`). It should only trigger on source code changes, not on specs or other documentation. It stops on a documentation-only diff, looks for specs under `docs/` only, and skips the Spec sub-agent when there is no spec. `tdd` refers to the new name.
-- **Replace `setup-matt-pocock-skills` with my streamlined setup** (`642e298`). Delete the upstream skill and point `to-spec`, `to-tickets`, `triage`, `wayfinder` and the engineering README at `streamlined-setup-matt-pocock-skills`.
-- **Keep tickets in `docs/matt-pocock/`, not `.scratch/`** (`642e298`, `d58d33c`). Applies to `to-tickets` and `ask-matt`.
-- **`to-tickets` does not quiz me** (`642e298`). It publishes the breakdown directly.
-- **`wayfinder` commits its work** (`642e298`). Research agents commit their findings on the current branch, not a `research/` branch. Charting and each resolved ticket end with a commit. Drop the warning about other sessions editing the tracker.
-- **`grill-with-docs` stops after grilling** (`9ebfe88`). It must not write a spec or other plan until I ask, for example with `/to-spec`.
-- **Update `ask-matt`** (`d58d33c`) to name `code-review-of-changeset` and the streamlined setup.
-- **Catalog metadata** (`abf0ed7`, `3094050`). Adjust the `grill-with-docs` display name and description, and list `sync-skills-openai-yaml` in the productivity README, linked as `../../sync-skills-openai-yaml/SKILL.md`.
+- **Rename `code-review` to `code-review-of-changeset`** (`227a5bf`). It should only trigger on source code changes, not on specs or other documentation. It stops on a documentation-only diff, looks for specs under `docs/` only, and skips the Spec sub-agent when there is no spec. `tdd`, `ask-matt` and the engineering README refer to the new name.
+- **Delete `implement-spec`** (`96af4fa`). It overlaps with my `implement` and works on separate branches. Remove it from the engineering README, and have `ask-matt` describe my `implement` instead.
+- **Replace `setup-matt-pocock-skills` with my streamlined setup** (`49a74f1`). Delete the upstream skill and its README entry, and point every skill that names it at `streamlined-setup-matt-pocock-skills`.
+- **Keep tickets in `docs/matt-pocock/`, not `.scratch/`** (`8c0aa5e`). Applies to `to-tickets` and `ask-matt`.
+- **`wayfinder` commits its work** (`5064938`). Research agents commit their findings on the current branch, not a pushed `research/` branch. Charting and each resolved ticket end with a commit. Drop the warning about other sessions editing the tracker.
+- **`grill-with-docs` stops after grilling** (`53179fd`). It must not write a spec or other plan until I ask, for example with `/to-spec`.
+- **Catalog metadata** (`aef0137`). Adjust the `grill-with-docs` display name and description, and list `sync-skills-openai-yaml` in the productivity README, linked as `../../sync-skills-openai-yaml/SKILL.md`.
 - **`implement`** is kept as my own version. See [My own skills](#my-own-skills).
+
+### Upstream behavior I accept: Matt Pocock's skills
+
+Do not reapply my earlier changes to these.
+
+- **`to-tickets` quizzes me** about the breakdown before publishing. I used to remove this because it was noisy; since the 2026-12-22 import I am trying it again.
+- **`pr` and `retro`** are kept as upstream has them.
+- **`resolving-merge-conflicts`** was removed upstream, and I let it go.
 
 ## Imported: oh-my-openagent
 
@@ -67,19 +74,21 @@ When changing an imported or own skill, update the matching entry here in a foll
 | Skill | What it does | Depends on imported skills |
 | --- | --- | --- |
 | `implement` | Has sub-agents implement tickets one at a time, then verifies, reviews and resolves them. | Matt Pocock: uses the tickets and specs made by `to-tickets` and `to-spec`, plus `tdd` and `code-review-of-changeset`. |
-| `code-review-of-changeset-via-codex` (Claude only) | Runs the changeset review in one Codex session. | Matt Pocock: follows the numbered steps of `code-review-of-changeset`. |
+| `code-review-of-changeset-via-codex` (Claude only) | Runs the changeset review in one Codex session. | Matt Pocock: follows the numbered steps of `code-review-of-changeset`, and passes on the diff commands its step 1 produces. |
 | `streamlined-setup-matt-pocock-skills` | Configures a repository with my fixed choices, without asking questions. | Matt Pocock: stands in for `setup-matt-pocock-skills` and carries edited copies of its templates. |
-| `consolidate-adrs` | Reconciles the ADRs with the current design. | Matt Pocock: `domain-modeling`, `grilling`. |
-| `retire-provisional-documents` | Removes provisional documents, keeping durable terms and decisions. | Matt Pocock: `domain-modeling`, `grilling`, and the `docs/matt-pocock/` location. |
+| `consolidate-adrs` | Reconciles the ADRs with the current design. | Matt Pocock: `domain-modeling` (its ADR format and `GLOSSARY.md` convention), `grilling`. |
+| `retire-provisional-documents` | Removes provisional documents, keeping durable terms and decisions. | Matt Pocock: `domain-modeling` (its ADR format and `GLOSSARY.md` convention), `grilling`, and the `docs/matt-pocock/` location. |
 | `sync-skills-openai-yaml` | Syncs each skill's `agents/openai.yaml` with its `SKILL.md`. | Matt Pocock: uses `ask-matt/agents/openai.yaml` as its reference. |
 | `sniff-coding-standards` (Codex only) | Reports where files describe or reference coding standards. | None. |
 | `publish-branch` (this repository only) | Verifies, bumps the version and pushes `main`. | None. |
 
 ### `implement`
 
-It started as Matt Pocock's `implement` (`plugin/skills/mattpocock-skills/engineering/implement/`), and an import will overwrite it. Keep my version, even if upstream offers a replacement. What it must do:
+It started as Matt Pocock's `implement` (`plugin/skills/mattpocock-skills/engineering/implement/`), and an import will overwrite it. Keep my version, even if upstream offers a replacement (last restored in `b60bf06`). What it must do:
 
 - Orchestrate: one sub-agent per unblocked ticket, one at a time (`05d1c91`, `14bbe62`).
+- Delegate all hands-on work to sub-agents, including debugging and fixing issues from verification and review (`8883587`).
+- Start each sub-agent with a fresh context (`1d69931`). Some Codex models otherwise fork the parent conversation.
 - Each sub-agent uses `/tdd` where possible, runs the relevant checks, marks its ticket `ready-for-review` and commits (`05d1c91`).
 - Run the full verification pipeline, then review from the starting commit, then verify again (`05d1c91`).
 - Only then mark tickets `resolved`, and the spec too once all its tickets are (`05d1c91`, `8e4ac1f`).
@@ -92,6 +101,17 @@ It started as Matt Pocock's `implement` (`plugin/skills/mattpocock-skills/engine
 After an import, compare its templates with the upstream setup templates. My choices:
 
 - Local markdown tracker in `docs/matt-pocock/`, default triage labels, single-context domain docs.
+- Migrate a legacy `CONTEXT.md` glossary to `GLOSSARY.md` (`863363e`). Upstream renamed it, and its skills no longer read the old name. Put later migrations of this kind here too.
+- Finished features in `docs/matt-pocock/` are historical records, not to be relied on, referenced or updated (`441046e`). A cleared wayfinder map stays live until the work it led to is built, because `to-spec` still reads it.
 - Instructions go in `AGENTS.md`, which `CLAUDE.md` imports.
 - Commit tracker changes, including every wayfinder operation (`81e150f`).
 - Add a `ready-for-review` label, which `implement` uses (`3865481`).
+
+### `consolidate-adrs` and `retire-provisional-documents`
+
+- Read the glossary from `GLOSSARY.md` (`dc25a97`).
+- When a decision changes, write a new ADR and delete the old one, as upstream's ADR format says (`b09c41e`). Old ADRs must not linger as reference. Edit in place only when the decision itself is unchanged.
+
+### `code-review-of-changeset-via-codex`
+
+- Pass Codex both diff commands, so uncommitted and untracked work is reviewed too (`11ce79a`).
