@@ -4,14 +4,20 @@ description: "Implement a piece of work based on a spec or set of tickets."
 disable-model-invocation: true
 ---
 
-Implement the work described by the user in the spec or tickets.
+Remember the starting commit so it can be passed as the starting point of a later review.
 
-If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
+Orchestrate the implementation of the tickets given by the user. Have a subagent implement the next unblocked ticket one at a time until all tickets are implemented. Work independently and assume the user is not available for asking questions. When questions arrise mention them in the output as you go without stopping and again in your final response. If the user is happens to be available they may interject.
 
-Call the Skill tool with "tdd" where possible, at pre-agreed seams.
+The subagent should use /tdd where possible and check their work with stages of the verification pipeline relevant to their work (including at least formatting, linting and testing as outlined in the project's context). Before returning the agent should update the ticket with `Status: ready-for-review` and commit their work .
 
-Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+Once all tickets have been committed as ready-for-review run the full verification pipeline and address any issues it raises.
 
-Once done, commit your work to the current branch.
+When the full verification pipeline passes use the review skill (if the current agent is Claude, `/code-review-of-changeset-via-codex`; otherwise `/code-review-of-changeset`) to review the work, indicating the starting commit and the tickets that were implemented. Address all real and reasonable concerns from the review, including review smells.
 
-Then call the Skill tool with "code-review" to review all commits made in this session. Commit any fixes on top.
+Repeat the full verification pipeline once issues indicated by the review are addressed.
+
+When the review's issues are addressed and the full verification pipeline passes update the ticket's `**Status:**` field to `resolved`.
+
+Then check every ticket in the feature's `issues/` directory (the directory containing the implemented tickets, or the one belonging to the spec if a spec was given). If all of them are `resolved` and a `spec.md` exists in the feature directory, update the spec's `Status:` field to `resolved` as well. If some tickets are not resolved, or there is no `spec.md`, make no spec changes.
+
+Commit the changes to the current branch.
