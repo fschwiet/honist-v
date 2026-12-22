@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Remember the starting commit so it can be passed as the starting point of a later review.
 
-Orchestrate the implementation of the tickets given by the user. Have a subagent implement the next unblocked ticket one at a time until all tickets are implemented. Delegate all hands-on work to subagents, including debugging and fixing the issues raised by verification and review. Work independently and assume the user is not available for asking questions. When questions arrise mention them in the output as you go without stopping and again in your final response. If the user is happens to be available they may interject.
+Orchestrate the implementation of the tickets given by the user. Have a subagent implement the next unblocked ticket one at a time until all tickets are implemented. Start every subagent with a fresh context, not a fork of this conversation. Delegate all hands-on work to them, including debugging and fixing the issues raised by verification and review. Work independently and assume the user is not available for asking questions. When questions arrise mention them in the output as you go without stopping and again in your final response. If the user is happens to be available they may interject.
 
 The subagent should use /tdd where possible and check their work with stages of the verification pipeline relevant to their work (including at least formatting, linting and testing as outlined in the project's context). Before returning the agent should update the ticket with `Status: ready-for-review` and commit their work .
 
