@@ -25,7 +25,11 @@ Review every ADR for:
 - historical narration that does not justify the current design; and
 - links or other references to material under `docs/matt-pocock/`.
 
-For a corrected, updated, or subsumed decision, choose one authoritative ADR to carry the consolidated current decision and its useful rationale. Update that ADR and remove stale or duplicate claims from the others. Retain a brief account of an earlier choice only when it explains the current design. When an ADR has no useful current decision or rationale left, propose deleting it.
+When the current decision differs from the one an ADR records, propose a new ADR that replaces it, following "When a decision changes" in the ADR format: the new ADR carries the current decision and the rationale that still holds, names the old approach and why it was dropped in its Considered Options, and the old ADR is deleted. Where several ADRs trace one decision's evolution, one new ADR replaces them all. Number new ADRs before deleting old ones, so no number is reused.
+
+When ADRs overlap but the decision itself is unchanged, choose one authoritative ADR to keep, edit it in place, and remove the duplicate claims from the others. When an ADR has no useful current decision or rationale left, propose deleting it.
+
+For every ADR to be deleted, find the references to it across the repository and include repointing or removing them in the change set.
 
 Replace each dependency on a provisional document with the specific context, decision, trade-off, or constraint the ADR needs to stand on its own. Verify that information against the repository rather than copying the provisional document's account. The provisional documents themselves are outside this review's change set.
 
@@ -33,7 +37,7 @@ After identifying a candidate change, inspect only the implementation, configura
 
 Record every intended change with:
 
-- the ADR files it changes or removes;
+- the ADR files it creates, changes or removes, and the references it repoints;
 - the contradiction, stale statement, or provisional reference being resolved;
 - the repository evidence for the proposed current account;
 - the exact information to keep, move, rewrite, or remove; and
@@ -53,10 +57,11 @@ Apply exactly the approved set. Re-read the complete resulting ADR archive and v
 
 - content changed by the approved set agrees with the current repository and applicable domain language;
 - no contradictory or stale account addressed by the approved set remains;
+- no surviving file refers to a deleted ADR;
 - each retained historical detail justifies the current design;
 - the ADRs are self-contained and contain no references to `docs/matt-pocock/`; and
 - the files still follow the `domain-modeling` ADR format.
 
-Run relevant repository checks. Review the diff, stage only the approved ADR changes, and commit them without including unrelated worktree changes. Use one coherent consolidation commit unless the approved change set or repository conventions require separate commits. If the approved set is empty, report that outcome without creating an empty commit.
+Run relevant repository checks. Review the diff, stage only the approved changes, and commit them without including unrelated worktree changes. Use one coherent consolidation commit unless the approved change set or repository conventions require separate commits. If the approved set is empty, report that outcome without creating an empty commit.
 
-Completion criterion: all approved changes pass the final archive review and relevant checks, and the resulting ADR-only commit or commits exist.
+Completion criterion: all approved changes pass the final archive review and relevant checks, and the resulting commit or commits contain only the approved changes.

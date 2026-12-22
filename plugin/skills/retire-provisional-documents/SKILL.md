@@ -65,11 +65,11 @@ Only after meeting that criterion, review every file in the retirement manifest 
 Account for every manifest file and classify its useful information:
 
 - Propose canonical terms and domain boundaries for the applicable `GLOSSARY.md`. Keep that file a glossary without implementation details.
-- Propose a new or updated ADR only for a decision that passes the domain-modeling skill's ADR test. Preserve why the current decision was made: the alternatives, trade-off, and constraints that still explain it.
+- Propose a new ADR only for a decision that passes the domain-modeling skill's ADR test. If it changes a decision an existing ADR records, the new ADR replaces that one: name the old approach in its Considered Options, delete the old ADR, and repoint references to it. Edit an existing ADR in place only when its decision is unchanged. Preserve why the current decision was made: the alternatives, trade-off, and constraints that still explain it.
 - Discard status reports, implementation narration, superseded plans, chronology, and descriptions of current behavior that the repository itself makes discoverable.
 - Avoid duplicating information already owned by a surviving authoritative source.
 
-For every proposed ADR creation or update, inspect the code and surviving documentation that bear on its claims. Reconcile contradictions before proposing text. For every proposed `GLOSSARY.md` change, verify that the terminology describes the current domain consistently.
+For every proposed ADR creation, replacement or edit, inspect the code and surviving documentation that bear on its claims. Reconcile contradictions before proposing text. For every proposed `GLOSSARY.md` change, verify that the terminology describes the current domain consistently.
 
 Build a proposed retirement set that names, for every manifest file, the exact information to migrate and its destination or states that nothing in the file merits preservation. Include the complete deletion manifest.
 
@@ -89,7 +89,7 @@ Apply exactly the approved `GLOSSARY.md` and ADR changes, then delete every file
 
 Verify that:
 
-- each changed or created ADR follows the domain-modeling format and agrees with current code and surviving documentation;
+- each changed or created ADR follows the domain-modeling format and agrees with current code and surviving documentation, and no surviving file refers to a replaced one;
 - each changed `GLOSSARY.md` follows the domain-modeling format and contains domain language rather than implementation detail;
 - no surviving reference depends on a retired manifest file, and every retained retirement-path reference is a current maintenance reference;
 - the retirement directory contains no files; and
