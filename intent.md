@@ -29,7 +29,7 @@ When changing an imported or own skill, update the matching entry here in a foll
 ### Changes to reapply: Matt Pocock's skills
 
 - **Rename `code-review` to `code-review-of-changeset`** (`227a5bf`). It should only trigger on source code changes, not on specs or other documentation. It stops on a documentation-only diff, looks for specs under `docs/` only, and skips the Spec sub-agent when there is no spec. `tdd`, `ask-matt` and the engineering README refer to the new name.
-- **`code-review-of-changeset` reads coding standards only from `CODING_STANDARDS.md`** (`4d91aea`), at the repository root, and the documents it links to. Upstream searches the whole repository for standards, which is expensive. When the file is missing, review with the smell baseline alone and point to my streamlined setup.
+- **`code-review-of-changeset` reads coding standards only from `CODING_STANDARDS.md`** (`4d91aea`, `e91e2f0`), at the repository root, and any relevant documents it links. Upstream searches the whole repository for standards, which is expensive.
 - **Delete `implement-spec`** (`96af4fa`). It overlaps with my `implement` and works on separate branches. Remove it from the engineering README, and have `ask-matt` describe my `implement` instead.
 - **Replace `setup-matt-pocock-skills` with my streamlined setup** (`49a74f1`). Delete the upstream skill and its README entry, and point every skill that names it at `streamlined-setup-matt-pocock-skills`.
 - **Keep tickets in `docs/matt-pocock/`, not `.scratch/`** (`8c0aa5e`). Applies to `to-tickets` and `ask-matt`.
@@ -107,7 +107,7 @@ After an import, compare its templates with the upstream setup templates. My cho
 - Instructions go in `AGENTS.md`, which `CLAUDE.md` imports.
 - Commit tracker changes, including every wayfinder operation (`81e150f`).
 - Add a `ready-for-review` label, which `implement` uses (`3865481`).
-- Create `CODING_STANDARDS.md` when it is missing, never overwrite it, and have `AGENTS.md` say that all coding standards go there (`23cdcd4`). `code-review-of-changeset` looks nowhere else.
+- Create `CODING_STANDARDS.md` when it is missing, never overwrite it, and have `AGENTS.md` say that all coding standards go there (`23cdcd4`, `6a36d6b`). `code-review-of-changeset` looks nowhere else.
 
 ### `consolidate-adrs` and `retire-provisional-documents`
 
