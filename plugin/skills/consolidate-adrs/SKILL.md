@@ -10,8 +10,8 @@ Reconcile the ADR archive into a concise account of the repository's current des
 
 ## Prepare the review
 
-1. Read the complete [`domain-modeling` skill](../mattpocock-skills/engineering/domain-modeling/SKILL.md) and the ADR format it points to. Use its context-map rules to locate every applicable `CONTEXT.md` and ADR archive. If the repository has no context or ADR archive, report that this skill has nothing to consolidate.
-2. Read the applicable `CONTEXT.md` files and every current ADR before judging any one ADR. Treat `CONTEXT.md` as vocabulary and domain-boundary context; the review targets are the ADRs.
+1. Read the complete [`domain-modeling` skill](../mattpocock-skills/engineering/domain-modeling/SKILL.md) and the ADR format it points to. Use its glossary-map rules to locate every applicable `GLOSSARY.md` and ADR archive. If the repository has no glossary or ADR archive, report that this skill has nothing to consolidate.
+2. Read the applicable `GLOSSARY.md` files and every current ADR before judging any one ADR. Treat `GLOSSARY.md` as vocabulary and domain-boundary context; the review targets are the ADRs.
 
 Completion criterion: every ADR has been read in the context of the complete archive and the applicable domain context.
 
