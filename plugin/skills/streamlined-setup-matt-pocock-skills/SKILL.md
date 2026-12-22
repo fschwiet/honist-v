@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Streamlined Setup Matt Pocock Skills
 
-Write the per-repo configuration the engineering skills assume. This skill produces the same artifacts as `/setup-matt-pocock-skills`, but every choice is fixed in advance: it asks nothing and overwrites whatever an earlier setup left behind. Two repos configured by this skill end up with byte-identical config docs.
+Write the per-repo configuration the engineering skills assume. This skill produces the same artifacts as `/setup-matt-pocock-skills`, plus a `CODING_STANDARDS.md` if there is none, but every choice is fixed in advance: it asks nothing and overwrites whatever an earlier setup left behind. Two repos configured by this skill end up with byte-identical config docs.
 
 **Ask no questions. Inspect only what the gate in step 1 and the glossary migration in step 2 need. Apart from that migration, write only the files named below, using the exact text given. Do not commit.**
 
@@ -18,6 +18,7 @@ Write the per-repo configuration the engineering skills assume. This skill produ
 | Triage labels      | The five canonical roles, each used verbatim as its own label |
 | Domain docs        | Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root  |
 | Agent instructions | `AGENTS.md`, with `CLAUDE.md` importing it                    |
+| Coding standards   | `CODING_STANDARDS.md` at the repo root                        |
 
 Never adapt these to the repo. A repo with a GitHub remote still gets the local-markdown tracker; a monorepo still gets single-context. Adapting is the behaviour this skill exists to remove.
 
@@ -64,6 +65,8 @@ Write `triage-labels.md` unconditionally, whether or not the `triage` skill is i
 
 Leave every other file in `docs/agents/` alone. Do not create `docs/matt-pocock/`, `GLOSSARY.md`, or `docs/adr/`; the skills that own those create them when they first have something to put there.
 
+If there is no `CODING_STANDARDS.md` at the repo root, copy [CODING_STANDARDS.md](./CODING_STANDARDS.md) there verbatim. If there is one, leave it untouched: it holds the repo's own standards, not configuration.
+
 ## 4. Point AGENTS.md and CLAUDE.md at the config
 
 This is the exact block. Write it character for character.
@@ -84,6 +87,10 @@ The five canonical triage roles, used verbatim as `Status:` values. See `docs/ag
 ### Domain docs
 
 Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+### Coding standards
+
+Record every coding standard in `CODING_STANDARDS.md`, not here. Code review enforces it.
 ```
 
 **In `AGENTS.md`:** if an `## Agent skills` section already exists, replace it in place — same position in the file, surrounding sections untouched. Otherwise append the block at the end. If `AGENTS.md` doesn't exist, create it containing the block alone, with no `#` heading above it.
@@ -100,5 +107,9 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents
 List the files written, then stop:
 
 > Wrote `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, `docs/agents/triage-labels.md`, `AGENTS.md`, `CLAUDE.md`. Renamed `CONTEXT.md` to `GLOSSARY.md` and updated its references in `<files>`. Review with `git status` and `git diff HEAD`, and commit when you're happy.
+
+If you created `CODING_STANDARDS.md`, add it to the list, and add:
+
+> `CODING_STANDARDS.md` has no standards in it yet. Code review reads only that file, so move any standards documented elsewhere into it, or link to them from it.
 
 Name only the files you actually touched, and drop the rename sentence if step 2 migrated nothing. Don't commit, and don't summarise the configuration back — the diff shows it.
