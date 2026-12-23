@@ -1,7 +1,7 @@
 {
   "name": "honist-v",
   "description": "A personal curation of agentic tools.",
-  "version": "0.0.58",
+  "version": "0.0.59",
   "skills": [
     "./skills/mattpocock-skills/engineering/",
     "./skills/mattpocock-skills/productivity/",
