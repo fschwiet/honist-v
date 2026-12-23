@@ -1,26 +1,26 @@
 ---
 name: streamlined-setup-matt-pocock-skills
-description: 'Configure this repo for the engineering skills using one fixed set of choices: local-markdown issue tracker, default triage labels, single-context domain docs. Overwrites any earlier setup and renames a legacy CONTEXT.md glossary to GLOSSARY.md. Run once per repo, and again when these skills change.'
+description: 'Configure this repo for the engineering skills using one fixed set of choices: local-markdown issue tracker, default triage labels, single- or multi-context domain docs to match the repo. Overwrites any earlier setup and renames a legacy CONTEXT.md glossary to GLOSSARY.md. Run once per repo, and again when these skills change.'
 disable-model-invocation: true
 ---
 
 # Streamlined Setup Matt Pocock Skills
 
-Write the per-repo configuration the engineering skills assume. This skill produces the same artifacts as `/setup-matt-pocock-skills`, plus a `CODING_STANDARDS.md` if there is none, but every choice is fixed in advance: it asks nothing and overwrites whatever an earlier setup left behind. Two repos configured by this skill end up with byte-identical config docs.
+Write the per-repo configuration the engineering skills assume. This skill produces the same artifacts as `/setup-matt-pocock-skills`, plus a `CODING_STANDARDS.md` if there is none, but every choice is fixed in advance, except that the domain docs layout follows the repo. It asks nothing and overwrites whatever an earlier setup left behind.
 
-**Ask no questions. Inspect only what the gate in step 1 and the glossary migration in step 2 need. Apart from that migration, write only the files named below, using the exact text given. Do not commit.**
+**Ask no questions. Inspect only what the steps below need. Apart from the glossary migration in step 2, write only the files named below, using the exact text given. Do not commit.**
 
 ## The fixed configuration
 
-| Decision           | Value                                                         |
-| ------------------ | ------------------------------------------------------------- |
-| Issue tracker      | Local markdown files under `docs/matt-pocock/`                |
-| Triage labels      | The five canonical roles, each used verbatim as its own label |
-| Domain docs        | Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root  |
-| Agent instructions | `AGENTS.md`, with `CLAUDE.md` importing it                    |
-| Coding standards   | `CODING_STANDARDS.md` at the repo root                        |
+| Decision           | Value                                                          |
+| ------------------ | -------------------------------------------------------------- |
+| Issue tracker      | Local markdown files under `docs/matt-pocock/`                 |
+| Triage labels      | The five canonical roles, each used verbatim as its own label  |
+| Domain docs        | Multi-context if `GLOSSARY-MAP.md` exists, else single-context |
+| Agent instructions | `AGENTS.md`, with `CLAUDE.md` importing it                     |
+| Coding standards   | `CODING_STANDARDS.md` at the repo root                         |
 
-Never adapt these to the repo. A repo with a GitHub remote still gets the local-markdown tracker; a monorepo still gets single-context. Adapting is the behaviour this skill exists to remove.
+Apart from the domain docs layout, never adapt these to the repo. A repo with a GitHub remote still gets the local-markdown tracker. A monorepo without a `GLOSSARY-MAP.md` is still single-context.
 
 ## 1. Gate on a clean working tree
 
@@ -69,7 +69,7 @@ If there is no `CODING_STANDARDS.md` at the repo root, copy [CODING_STANDARDS.md
 
 ## 4. Point AGENTS.md and CLAUDE.md at the config
 
-This is the exact block. Write it character for character.
+This is the exact block. Write it character for character, replacing only `<domain docs layout>`.
 
 ```markdown
 ## Agent skills
@@ -86,12 +86,17 @@ The five canonical triage roles, used verbatim as `Status:` values. See `docs/ag
 
 ### Domain docs
 
-Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+<domain docs layout> See `docs/agents/domain.md`.
 
 ### Coding standards
 
 Record every coding standard in `CODING_STANDARDS.md`, not here. Code review enforces it.
 ```
+
+Replace `<domain docs layout>` with one of these lines, depending on whether `GLOSSARY-MAP.md` exists at the repo root now that step 2 is done:
+
+- It exists: ``Multi-context: `GLOSSARY-MAP.md` at the repo root points to each context's `GLOSSARY.md`. Repo-wide ADRs are in `docs/adr/`.``
+- It doesn't: ``Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root.``
 
 **In `AGENTS.md`:** if an `## Agent skills` section already exists, replace it in place — same position in the file, surrounding sections untouched. Otherwise append the block at the end. If `AGENTS.md` doesn't exist, create it containing the block alone, with no `#` heading above it.
 

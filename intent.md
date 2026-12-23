@@ -101,7 +101,8 @@ It started as Matt Pocock's `implement` (`plugin/skills/mattpocock-skills/engine
 
 After an import, compare its templates with the upstream setup templates. My choices:
 
-- Local markdown tracker in `docs/matt-pocock/`, default triage labels, single-context domain docs.
+- Local markdown tracker in `docs/matt-pocock/`, default triage labels.
+- Domain docs may be single-context or multi-context, as upstream allows. The skill picks by whether `GLOSSARY-MAP.md` exists, without asking, and `AGENTS.md` names only the layout the repository has.
 - Migrate a legacy `CONTEXT.md` glossary to `GLOSSARY.md` (`863363e`). Upstream renamed it, and its skills no longer read the old name. Put later migrations of this kind here too.
 - Finished features in `docs/matt-pocock/` are historical records, not to be relied on, referenced or updated (`441046e`). A cleared wayfinder map stays live until the work it led to is built, because `to-spec` still reads it.
 - Instructions go in `AGENTS.md`, which `CLAUDE.md` imports.
